@@ -8,9 +8,8 @@ synthetic enterprise channel logs. This release ships:
   decision points, temporal phases, and topic-aware noise.
 - **Question sets.** Six question types per domain
   (`multi_hop`, `knowledge_update`, `temporal`, `user_implicit`,
-  `term_ambiguity`, `abstention`). Finance and Technology questions are the
-  solvability-filtered set; Healthcare and Manufacturing ship the unfiltered
-  generated set.
+  `term_ambiguity`, `abstention`). All four domains ship the 715 questions
+  evaluated in the paper.
 - **Two RAG baselines.** A lexical retriever (BM25) and a dense retriever
   (`text-embedding-3-large`), both feeding the same gpt-5 QA agent + judge.
 
@@ -89,10 +88,8 @@ Counts (per domain × type):
 | temporal          | 45      | 37         | 37         | 43            |
 | user_implicit     | 15      | 28         |  2         |  4            |
 | term_ambiguity    | 45      | 43         |  7         | 11            |
-| abstention        | 29      | 28         | 34         | 48            |
-
-Finance and Technology counts are after solvability filtering; Healthcare and
-Manufacturing are the raw generated set.
+| abstention        | 29      | 28         | 19         | 33            |
+| **total**         | 214     | 213        | 130        | 158           |
 
 The six types probe orthogonal failure modes:
 
@@ -124,8 +121,8 @@ The six types probe orthogonal failure modes:
    $EDITOR .env
    ```
 
-3. **Run the full sweep** (Finance + Technology × bm25 + text-embedding-3-large
-   × 6 qtypes = 24 cells), then summarise:
+3. **Run the full sweep** (4 domains × bm25 + text-embedding-3-large
+   × 6 qtypes = 48 cells), then summarise:
 
    ```bash
    bash run_eval.sh
