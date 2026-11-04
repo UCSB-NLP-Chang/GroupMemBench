@@ -1,7 +1,10 @@
 # GroupMemBench
 
-A benchmark for evaluating group-conversation memory systems on
-synthetic enterprise channel logs. This release ships:
+A benchmark for evaluating LLM agent memory in multi-party conversations
+([paper](https://arxiv.org/abs/2605.14498), NeurIPS 2026 Evaluations &
+Datasets Track; data also on
+[Hugging Face](https://huggingface.co/datasets/kimperyang/GroupMemBench)).
+This release ships:
 
 - **Dataset.** Four domains (Finance, Technology, Healthcare, Manufacturing)
   of synthetic multi-channel group conversations with role-tagged users,
@@ -186,3 +189,20 @@ model in all cells (default: `gpt-5` via Azure OpenAI; override with
 `AGENT_MODEL` / `JUDGE_MODEL`). The dense baseline embeds with
 `text-embedding-3-large` at 3072-d (override with `EMBEDDING_MODEL`,
 `EMBEDDING_DIMS`).
+
+## License
+
+The code is released under the [MIT License](LICENSE). The conversation data
+(`data/`) and question sets (`questions/`) are released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Citation
+
+```bibtex
+@inproceedings{yang2026groupmembench,
+  title     = {{GroupMemBench}: Benchmarking {LLM} Agent Memory in Multi-Party Conversations},
+  author    = {Yang, Jingbo and Lai, Kwei-Herng and Wang, Xiaowen and Chang, Shiyu and Harari, Yaar and Gabrilovich, Evgeniy},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026}
+}
+```
